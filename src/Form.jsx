@@ -27,13 +27,16 @@ function Form() {
         }
     };
 
+    const inputClass =
+        "w-full px-4 py-3 bg-zinc-950/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500/60 transition";
+
     return (
-        <div className="w-full max-w-md mx-auto">
+        <div className="w-full">
             {submitted ? (
                 // Thank You Message
-                <div className="text-center p-6 bg-gradient-to-r from-blue-500 to-green-500 border rounded-lg">
+                <div className="text-center p-8 bg-gradient-to-r from-blue-500 to-green-500 rounded-2xl">
                     <h2 className="text-2xl font-semibold text-white">Thank you!</h2>
-                    <p className="text-white-700 mt-2">
+                    <p className="text-white/90 mt-2">
                         Your message has been received. I'll get back to you soon!
                     </p>
                 </div>
@@ -43,31 +46,30 @@ function Form() {
                     <input
                         type="text"
                         name="name"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className={inputClass}
                         placeholder="Your Name"
                         required
                     />
                     <input
                         type="email"
                         name="email"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className={inputClass}
                         placeholder="Your Email"
                         required
                     />
                     <textarea
                         name="message"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        rows={5}
+                        className={`${inputClass} resize-none`}
                         placeholder="Your Message"
                         required
                     ></textarea>
-                    <div className="flex justify-center">
-                        <button
-                            type="submit"
-                            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-green-500 rounded-full text-white font-semibold hover:opacity-90 transition-opacity"
-                        >
-                            Submit Form
-                        </button>
-                    </div>
+                    <button
+                        type="submit"
+                        className="w-full px-8 py-3.5 bg-gradient-to-r from-blue-500 to-green-500 rounded-full text-white font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 transition-opacity"
+                    >
+                        Send Message
+                    </button>
                 </form>
             )}
         </div>
