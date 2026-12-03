@@ -66,9 +66,11 @@ function App() {
       <header className="fixed top-0 inset-x-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="#about" className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-500/20">
-              RR
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt="Rakesh Reddy Nimmala"
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-white/20 shadow-lg shadow-blue-500/20"
+            />
             <span className="leading-tight hidden sm:block">
               <span className="block font-semibold">Rakesh Reddy Nimmala</span>
               <span className="block text-xs text-zinc-400">Front End Developer</span>
