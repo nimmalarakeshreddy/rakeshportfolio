@@ -166,7 +166,7 @@ function App() {
             <Reveal delay={300}>
               <p className="text-lg lg:text-xl text-zinc-400 max-w-2xl mt-7 leading-relaxed">
                 Front End Developer with 5+ years of experience building enterprise web
-                applications — currently crafting React and Angular interfaces at Tata
+                applications. Currently crafting React and Angular interfaces at Tata
                 Consultancy Services for ExxonMobil. I turn designs into fast, accessible,
                 and scalable user experiences in Agile teams.
               </p>
@@ -307,7 +307,7 @@ function App() {
                 {
                   icon: <LayoutDashboard size={22} />,
                   title: "Job Hunt Dashboard",
-                  description: "A job-application tracker with per-user accounts and live job feeds — track every application, the resume sent with it, and follow-ups in one place.",
+                  description: "A job-application tracker with per-user accounts and live job feeds. Track every application, the resume sent with it, and follow-ups in one place.",
                   tags: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
                   links: [
                     { label: "Live Demo", href: "https://nimmalarakeshreddy.github.io/job-hunt-dashboard/", icon: <ExternalLink size={14} /> },
@@ -326,7 +326,7 @@ function App() {
                 {
                   icon: <Globe size={22} />,
                   title: "Vision Prime Services",
-                  description: "A freelancing project — custom WordPress website designed to meet the client's specific needs, featuring a responsive layout, user-friendly navigation, and essential functionalities, ensuring a seamless online experience.",
+                  description: "A freelancing project. Custom WordPress website designed to meet the client's specific needs, featuring a responsive layout, user-friendly navigation, and essential functionalities, ensuring a seamless online experience.",
                   tags: ["WordPress", "HTML/CSS", "PHP"],
                   links: [
                     { label: "Visit Site", href: "https://visionprimeservices.com/", icon: <ExternalLink size={14} /> }
