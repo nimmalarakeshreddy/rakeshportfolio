@@ -152,7 +152,7 @@ function App() {
               {
                 title: "Junior Web Developer",
                 company: "Multiplier Solutions",
-                period: "Jan 2019 – May 2020",
+                period: "Jan 2020 – May 2021",
                 location: "Hyderabad, India",
                 description: [
                   "Converted PSD and Figma design mockups into clean, semantic, and pixel-perfect HTML5/CSS3 web pages, ensuring full cross-browser compatibility across Chrome, Firefox, Safari, and Edge.",
