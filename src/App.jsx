@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Github, Linkedin, Mail, ExternalLink, Menu, X, Code, Terminal,
   Database, Cloud, Briefcase, GraduationCap, ArrowRight, MapPin,
@@ -34,6 +34,47 @@ function SectionHeading({ eyebrow, title }) {
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
+
+  // Hero avatar: the PNG and MP3 ship as base64 text files in public/ (the
+  // deploy route is text-only), so decode them into object URLs at runtime.
+  const [avatarSrc, setAvatarSrc] = useState(null);
+  const [waveKey, setWaveKey] = useState(0);
+  const avatarAudioRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const decodeB64 = (b64, type) => {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type }));
+    };
+    fetch(`${import.meta.env.BASE_URL}avatar.png.b64`)
+      .then((r) => r.text())
+      .then((b64) => {
+        if (!cancelled) setAvatarSrc(decodeB64(b64, 'image/png'));
+      })
+      .catch(() => {});
+    fetch(`${import.meta.env.BASE_URL}avatar-hello.mp3.b64`)
+      .then((r) => r.text())
+      .then((b64) => {
+        if (!cancelled) avatarAudioRef.current = new Audio(decodeB64(b64, 'audio/mpeg'));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const playAvatarIntro = () => {
+    setWaveKey((k) => k + 1);
+    const audio = avatarAudioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  };
 
   // Scroll-spy: highlight the nav link for the section in view.
   useEffect(() => {
@@ -139,6 +180,42 @@ function App() {
           <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-blue-500/10 blur-3xl" aria-hidden="true" />
 
           <div className="relative max-w-6xl mx-auto px-6 lg:px-8 pt-36 pb-24 lg:pt-44 lg:pb-32">
+            <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_330px] lg:gap-10">
+              <Reveal delay={150} className="order-1 lg:order-2">
+                <div className="flex flex-col items-center">
+                  <div className="avatar-float">
+                    <div key={waveKey} className="avatar-wave">
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Play Rakesh's spoken introduction"
+                        title="Hear my intro"
+                        className="w-[240px] sm:w-[280px] lg:w-[330px] aspect-[2/3] cursor-pointer"
+                        onClick={playAvatarIntro}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            playAvatarIntro();
+                          }
+                        }}
+                      >
+                        {avatarSrc && (
+                          <img
+                            src={avatarSrc}
+                            alt="3D avatar of Rakesh Reddy Nimmala, a friendly developer in a navy shirt waving hello"
+                            className="w-full h-auto"
+                            draggable="false"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="avatar-shadow" aria-hidden="true" />
+                  <p className="mt-2.5 text-sm font-medium text-zinc-500">Tap the avatar to hear my intro</p>
+                </div>
+              </Reveal>
+
+              <div className="order-2 lg:order-1">
             <Reveal>
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-zinc-300">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-dot" />
@@ -157,7 +234,7 @@ function App() {
 
             <Reveal delay={200}>
               <div className="flex flex-wrap items-center gap-2.5 mt-7">
-                {['React 18', 'Angular', 'TypeScript', 'Redux Toolkit', 'NgRx'].map((tech) => (
+                {['React 18', 'Angular', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'NgRx'].map((tech) => (
                   <span key={tech} className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-zinc-200">
                     {tech}
                   </span>
@@ -201,6 +278,8 @@ function App() {
                 </div>
               </div>
             </Reveal>
+              </div>
+            </div>
           </div>
         </section>
 
