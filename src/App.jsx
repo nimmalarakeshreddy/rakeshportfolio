@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Github, Linkedin, Mail, ExternalLink, Menu, X, Code, Terminal,
   Database, Cloud, Briefcase, GraduationCap, ArrowRight, MapPin,
-  LayoutDashboard, UtensilsCrossed, Globe
+  UtensilsCrossed, Globe
 } from 'lucide-react';
-import Form from './form';
+import Form from './Form';
 import Reveal from './components/Reveal';
 
 const NAV_LINKS = [
@@ -49,10 +49,10 @@ function App() {
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return URL.createObjectURL(new Blob([bytes], { type }));
     };
-    fetch(`${import.meta.env.BASE_URL}avatar.png.b64`)
+    fetch(`${import.meta.env.BASE_URL}rakesh-photo.jpg.b64`)
       .then((r) => r.text())
       .then((b64) => {
-        if (!cancelled) setAvatarSrc(decodeB64(b64, 'image/png'));
+        if (!cancelled) setAvatarSrc(decodeB64(b64, 'image/jpeg'));
       })
       .catch(() => {});
     fetch(`${import.meta.env.BASE_URL}avatar-hello.mp3.b64`)
@@ -104,8 +104,8 @@ function App() {
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
       {/* Sticky Top Navigation */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <header className="fixed top-3 inset-x-3 sm:inset-x-6 z-50 glass-menu rounded-full">
+        <div className="max-w-6xl mx-auto px-5 lg:px-7 h-16 flex items-center justify-between">
           <a href="#about" className="flex items-center gap-3">
             <img
               src={`${import.meta.env.BASE_URL}favicon.svg`}
@@ -151,7 +151,7 @@ function App() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="lg:hidden border-t border-white/5 bg-zinc-950/95 backdrop-blur-md">
+          <nav className="lg:hidden glass-menu rounded-3xl mt-2 mx-1">
             <div className="px-6 py-4 flex flex-col">
               {NAV_LINKS.map((link) => (
                 <a
@@ -182,36 +182,25 @@ function App() {
           <div className="relative max-w-6xl mx-auto px-6 lg:px-8 pt-36 pb-24 lg:pt-44 lg:pb-32">
             <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_330px] lg:gap-10">
               <Reveal delay={150} className="order-1 lg:order-2">
-                <div className="flex flex-col items-center">
-                  <div className="avatar-float">
+                <div className="stage3d">
+                  <div className="spotlight-cone" aria-hidden="true" />
+                  <div className="stage-name" aria-hidden="true">RAKESH</div>
+                  <div className="orbit-ring orbit-a" aria-hidden="true" />
+                  <div className="orbit-ring orbit-b" aria-hidden="true" />
+                  <span className="float-chip chip-a">React 18</span>
+                  <span className="float-chip chip-b">Angular</span>
+                  <span className="float-chip chip-c">TypeScript</span>
+                  <div className="avatar-float relative z-10">
                     <div key={waveKey} className="avatar-wave">
-                      <div
-                        role="button"
-                        tabIndex={0}
-                        aria-label="Play Rakesh's spoken introduction"
-                        title="Hear my intro"
-                        className="w-[240px] sm:w-[280px] lg:w-[330px] aspect-[2/3] cursor-pointer"
-                        onClick={playAvatarIntro}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            playAvatarIntro();
-                          }
-                        }}
-                      >
-                        {avatarSrc && (
-                          <img
-                            src={avatarSrc}
-                            alt="3D avatar of Rakesh Reddy Nimmala, a friendly developer in a navy shirt waving hello"
-                            className="w-full h-auto"
-                            draggable="false"
-                          />
-                        )}
+                      <div role="button" tabIndex={0} aria-label="Play Rakesh spoken introduction" title="Hear my intro"
+                        className="photo-frame cursor-pointer" onClick={playAvatarIntro}
+                        onKeyDown={(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playAvatarIntro();}}}>
+                        {avatarSrc && <img src={avatarSrc} alt="Rakesh Reddy Nimmala" className="photo-img" draggable="false" />}
                       </div>
                     </div>
                   </div>
-                  <div className="avatar-shadow" aria-hidden="true" />
-                  <p className="mt-2.5 text-sm font-medium text-zinc-500">Tap the avatar to hear my intro</p>
+                  <div className="floor-ring" aria-hidden="true" />
+                  <p className="relative z-10 mt-3 text-sm font-medium text-zinc-400">Tap photo to hear my intro</p>
                 </div>
               </Reveal>
 
@@ -283,6 +272,7 @@ function App() {
           </div>
         </section>
 
+        <div className="marquee" aria-hidden="true"><div className="marquee-track">{['React 18','Angular','TypeScript','JavaScript','Redux Toolkit','NgRx','Tailwind CSS','React 18','Angular','TypeScript','JavaScript','Redux Toolkit','NgRx','Tailwind CSS'].map((t,i)=><span key={i}>{t}</span>)}</div></div>
         {/* Experience Section */}
         <section id="experience" className="py-20 lg:py-24 bg-zinc-900/40 scroll-mt-16">
           <div className="max-w-6xl mx-auto px-6 lg:px-8">
@@ -386,16 +376,6 @@ function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 {
-                  icon: <LayoutDashboard size={22} />,
-                  title: "Job Hunt Dashboard",
-                  description: "A job-application tracker with per-user accounts and live job feeds. Track every application, the resume sent with it, and follow-ups in one place.",
-                  tags: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Firebase"],
-                  links: [
-                    { label: "Live Demo", href: "https://nimmalarakeshreddy.github.io/job-hunt-dashboard/", icon: <ExternalLink size={14} /> },
-                    { label: "GitHub", href: "https://github.com/nimmalarakeshreddy/job-hunt-dashboard", icon: <Github size={14} /> }
-                  ]
-                },
-                {
                   icon: <UtensilsCrossed size={22} />,
                   title: "Dining Table Reservation System",
                   description: "A web-based system that enables customers to view available tables, make reservations, and receive notifications, while helping restaurant staff manage bookings and optimize seating.",
@@ -415,7 +395,7 @@ function App() {
                 }
               ].map((project, index) => (
                 <Reveal key={index} delay={index * 100} className="h-full">
-                  <article className="group h-full flex flex-col bg-zinc-900 border border-white/5 rounded-2xl p-6 hover:border-blue-500/30 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+                  <article className="tilt-card group h-full flex flex-col bg-zinc-900/80 backdrop-blur border border-white/5 rounded-2xl p-6 hover:border-blue-500/30 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
                     <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500/20 to-green-500/20 border border-white/10 flex items-center justify-center text-blue-300 mb-5">
                       {project.icon}
                     </div>
